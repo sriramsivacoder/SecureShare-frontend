@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  :root {
+    --brand-primary: #6366f1;
+    --brand-glow: rgba(99, 102, 241, 0.25);
+    --surface-glass: rgba(30, 41, 59, 0.6);
+    --border-glass: rgba(99, 102, 241, 0.15);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-900 text-slate-100 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4f46e5;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6366f1;
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.3);
+    color: #e2e8f0;
+  }
+}
+
+@layer components {
+  /* ── Glassmorphism card ─────────────────────────────────────────────────── */
+  .glass-card {
+    @apply rounded-2xl border;
+    background: var(--surface-glass);
+    border-color: var(--border-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* ── Primary button ─────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm
+           bg-brand-600 hover:bg-brand-500 text-white
+           transition-all duration-200 ease-out
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-surface-900
+           disabled:opacity-50 disabled:cursor-not-allowed
+           active:scale-[0.97];
+    box-shadow: 0 0 0 0 var(--brand-glow);
+  }
+  .btn-primary:not(:disabled):hover {
+    box-shadow: 0 0 20px var(--brand-glow);
+  }
+
+  /* ── Ghost button ───────────────────────────────────────────────────────── */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-sm
+           text-slate-300 hover:text-white hover:bg-surface-700
+           transition-all duration-200 ease-out
+           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-surface-900
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* ── Danger button ──────────────────────────────────────────────────────── */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm
+           bg-red-600/20 hover:bg-red-600/40 text-red-400 hover:text-red-300 border border-red-600/30
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 focus:ring-offset-surface-900
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* ── Form input ─────────────────────────────────────────────────────────── */
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl text-sm text-slate-100 placeholder-slate-500
+           bg-surface-800 border border-surface-700
+           focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500
+           transition-all duration-200;
+  }
+  .form-input.error {
+    @apply border-red-500 focus:border-red-400 focus:ring-red-400;
+  }
+
+  /* ── Form label ─────────────────────────────────────────────────────────── */
+  .form-label {
+    @apply block text-sm font-medium text-slate-300 mb-1.5;
+  }
+
+  /* ── Stat card ──────────────────────────────────────────────────────────── */
+  .stat-card {
+    @apply glass-card p-5 flex flex-col gap-1;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.1);
+  }
+
+  /* ── Sidebar nav link ───────────────────────────────────────────────────── */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           text-slate-400 hover:text-white hover:bg-surface-700
+           transition-all duration-150;
+  }
+  .nav-link.active {
+    @apply text-white bg-brand-600/20 border border-brand-600/30 text-brand-300;
+  }
+
+  /* ── Table ──────────────────────────────────────────────────────────────── */
+  .data-table {
+    @apply w-full text-sm text-left;
+  }
+  .data-table thead tr {
+    @apply border-b border-surface-700;
+  }
+  .data-table thead th {
+    @apply px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider;
+  }
+  .data-table tbody tr {
+    @apply border-b border-surface-800 hover:bg-surface-800/60 transition-colors;
+  }
+  .data-table tbody td {
+    @apply px-4 py-3.5 text-slate-300;
+  }
+
+  /* ── Upload zone ────────────────────────────────────────────────────────── */
+  .upload-zone {
+    @apply rounded-2xl border-2 border-dashed border-surface-600 p-10
+           flex flex-col items-center justify-center gap-3 cursor-pointer
+           hover:border-brand-500 hover:bg-brand-500/5
+           transition-all duration-200;
+  }
+  .upload-zone.drag-over {
+    @apply border-brand-400 bg-brand-500/10;
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+  }
+
+  /* ── Badge ──────────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-green { @apply badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/20; }
+  .badge-red   { @apply badge bg-red-500/15 text-red-400 border border-red-500/20; }
+  .badge-amber { @apply badge bg-amber-500/15 text-amber-400 border border-amber-500/20; }
+  .badge-blue  { @apply badge bg-blue-500/15 text-blue-400 border border-blue-500/20; }
+  .badge-gray  { @apply badge bg-slate-500/15 text-slate-400 border border-slate-500/20; }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #818cf8 0%, #6366f1 50%, #8b5cf6 100%);
+  }
+
+  .glow-brand {
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.25);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out both;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out both;
+  }
+}
